@@ -107,20 +107,9 @@
     .panel-animate {
       animation: fadeInPanel 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-
-    /* Safe bottom padding on mobile so sticky controls don't cover content */
-    .mobile-safe-pb {
-      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
-    }
-
-    @media (min-width: 1024px) {
-      .mobile-safe-pb {
-        padding-bottom: 2rem;
-      }
-    }
   </style>
 </head>
-<body class="flex flex-col mobile-safe-pb">
+<body class="flex flex-col pb-8">
 
   <!-- Top Brand Header -->
   <header class="w-full bg-white border-b-4 border-[#F37021] shadow-sm sticky top-0 z-30">
@@ -402,33 +391,6 @@
     </div>
   </div>
 
-  <!-- Mobile Sticky Thumb-Friendly Navigation Bar -->
-  <nav aria-label="Floor navigation" class="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t-2 border-slate-200 z-30 px-3 py-2.5 shadow-[0_-4px_16px_rgba(5,60,109,0.08)]">
-    <div class="max-w-lg mx-auto grid grid-cols-3 gap-2">
-      <button
-        id="prevFloorBtnMobile"
-        type="button"
-        class="min-h-[44px] px-2 rounded-xl border-2 border-[#053C6D] text-[#053C6D] active:bg-[#053C6D] active:text-white text-xs sm:text-sm font-bold transition cursor-pointer"
-      >
-        ← Prev Floor
-      </button>
-      <button
-        id="nextFloorBtnMobile"
-        type="button"
-        class="min-h-[44px] px-2 rounded-xl bg-[#F37021] active:bg-[#d95e14] text-white text-xs sm:text-sm font-bold shadow transition cursor-pointer"
-      >
-        Next Floor →
-      </button>
-      <button
-        id="resetViewBtnMobile"
-        type="button"
-        class="min-h-[44px] px-2 rounded-xl bg-slate-100 active:bg-slate-200 text-[#053C6D] text-xs sm:text-sm font-semibold transition cursor-pointer"
-      >
-        Reset View
-      </button>
-    </div>
-  </nav>
-
   <script>
     // Student presenter content for all 4 interactive floors
     const floors = {
@@ -707,14 +669,10 @@
       }
     });
 
-    // Desktop & Mobile Navigation Controls
+    // Desktop Navigation Controls
     document.getElementById("prevFloorBtnDesktop").addEventListener("click", () => stepFloor(-1));
     document.getElementById("nextFloorBtnDesktop").addEventListener("click", () => stepFloor(1));
     document.getElementById("resetViewBtnDesktop").addEventListener("click", resetView);
-
-    document.getElementById("prevFloorBtnMobile").addEventListener("click", () => stepFloor(-1));
-    document.getElementById("nextFloorBtnMobile").addEventListener("click", () => stepFloor(1));
-    document.getElementById("resetViewBtnMobile").addEventListener("click", resetView);
 
     // Keep sheet state consistent when resizing across desktop/mobile breakpoint
     window.addEventListener("resize", () => {
